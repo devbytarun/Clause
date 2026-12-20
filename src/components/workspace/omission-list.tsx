@@ -1,14 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { 
-  ShieldAlert, 
-  Check, 
-  Copy, 
-  FilePlus, 
-  ChevronDown, 
-  ChevronUp
-} from "lucide-react";
+import { ShieldAlert, Check, Copy, FilePlus, ChevronDown } from "lucide-react";
 import type { Omission } from "@/lib/schemas/analysis";
 
 interface OmissionListProps {
@@ -21,29 +14,30 @@ export function OmissionList({ omissions }: OmissionListProps) {
   const [copiedEmailIndex, setCopiedEmailIndex] = useState<number | null>(null);
 
   const handleCopyClause = (text: string, index: number) => {
-    navigator.clipboard.writeText(text);
+    void navigator.clipboard.writeText(text);
     setCopiedIndex(index);
     setTimeout(() => setCopiedIndex(null), 2000);
   };
 
   const handleCopyEmail = (title: string, clause: string, index: number) => {
     const email = `Hi team,\n\nWhile reviewing the agreement, we noticed that a standard protection regarding "${title}" is currently unaddressed.\n\nTo ensure clarity and customary risk protection, we propose adding the following provision:\n\n"${clause}"\n\nPlease let us know if this can be incorporated into the updated draft. Thank you!`;
-    navigator.clipboard.writeText(email);
+    void navigator.clipboard.writeText(email);
     setCopiedEmailIndex(index);
     setTimeout(() => setCopiedEmailIndex(null), 2000);
   };
 
   if (omissions.length === 0) {
     return (
-      <div className="rounded-[10px] border border-[#D8D2C6] bg-[#FFFDF7] p-8 text-center space-y-3">
-        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#2E7D4F]/10 text-[#2E7D4F]">
-          <Check className="h-5 w-5" />
+      <div className="glass-panel space-y-3 rounded-2xl p-8 text-center">
+        <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-status-success/30 bg-status-success/12 text-status-success">
+          <Check className="h-5 w-5" aria-hidden="true" />
         </div>
-        <h3 className="font-['Georgia',serif] text-base font-semibold text-[#171714]">
-          No Critical Omissions Detected
+        <h3 className="font-display text-base font-medium text-ink">
+          No critical omissions detected
         </h3>
-        <p className="text-[13px] text-[#646158] max-w-md mx-auto leading-relaxed">
-          The negative-space scanner audited this document against standard archetypes. Standard baseline protections (term limits, confidentiality exceptions, and notice provisions) appear represented.
+        <p className="mx-auto max-w-md text-xs leading-relaxed text-slate-text">
+          Baseline protections such as term limits, confidentiality exceptions,
+          and notice provisions appear represented in the extracted text.
         </p>
       </div>
     );
@@ -51,27 +45,23 @@ export function OmissionList({ omissions }: OmissionListProps) {
 
   return (
     <div className="space-y-4">
-      {/* Summary Banner */}
-      <div className="rounded-[8px] border border-[#D8D2C6] bg-[#FFFDF7] p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div className="glass-panel flex flex-col items-start justify-between gap-3 rounded-2xl p-4 sm:flex-row sm:items-center">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-[6px] bg-[#B87316]/10 text-[#B87316] shrink-0">
-            <ShieldAlert className="h-5 w-5" />
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-status-warning/30 bg-status-warning/12 text-status-warning">
+            <ShieldAlert className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="font-['Georgia',serif] text-[15px] font-semibold text-[#171714]">
-              {omissions.length} Missing {omissions.length === 1 ? "Protection" : "Protections"} Identified
+            <h3 className="font-display text-sm font-medium text-ink">
+              {omissions.length} missing{" "}
+              {omissions.length === 1 ? "protection" : "protections"} identified
             </h3>
-            <p className="text-[12px] text-[#646158]">
-              Standard clauses omitted from this document that leave one-sided exposure.
+            <p className="text-xs text-slate-text">
+              Standard protections absent from this agreement.
             </p>
           </div>
         </div>
-        <div className="font-mono text-[11px] text-[#989388] border border-[#D8D2C6] px-2.5 py-1 rounded-[4px] bg-[#F3F0E8]">
-          PLAYBOOK AUDIT
-        </div>
       </div>
 
-      {/* Omission Cards */}
       <div className="space-y-3">
         {omissions.map((omission, idx) => {
           const isExpanded = expandedIndex === idx;
@@ -79,114 +69,137 @@ export function OmissionList({ omissions }: OmissionListProps) {
           return (
             <article
               key={idx}
-              className="rounded-[8px] border border-[#D8D2C6] bg-[#FFFDF7] p-4 transition-all shadow-xs space-y-3"
+              className="glass-panel space-y-3.5 rounded-2xl p-4 sm:p-5"
             >
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <h4 className="font-['Georgia',serif] text-[15px] font-bold text-[#171714]">
+              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h4 className="font-display text-base font-medium text-ink">
                     {omission.title}
                   </h4>
-                  <span className="font-mono text-[10px] uppercase text-[#646158] border border-[#D8D2C6] bg-[#F3F0E8] px-1.5 py-0.5 rounded-[4px]">
+                  <span className="rounded-md border border-rule bg-surface-deep px-2 py-0.5 text-[11px] font-medium capitalize text-slate-text">
                     {omission.category}
                   </span>
                 </div>
 
                 <span
-                  className={`font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-[4px] w-fit ${
+                  className={`shrink-0 text-xs font-medium capitalize ${
                     omission.severity === "high"
-                      ? "bg-[#C53B36]/10 text-[#C53B36] border border-[#C53B36]/20"
+                      ? "text-status-danger"
                       : omission.severity === "moderate"
-                        ? "bg-[#B87316]/10 text-[#B87316] border border-[#B87316]/20"
-                        : "bg-[#3157D5]/10 text-[#3157D5] border border-[#3157D5]/20"
+                        ? "text-status-warning"
+                        : "text-evidence-blue"
                   }`}
                 >
-                  {omission.severity} Exposure
+                  {omission.severity} exposure
                 </span>
               </div>
 
-              {/* Grid: What is missing & Practical risk */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[12px]">
-                <div className="rounded-[6px] border border-[#D8D2C6]/60 bg-[#F3F0E8]/40 p-3">
-                  <span className="font-mono text-[10px] font-bold uppercase text-[#646158] block mb-1">
-                    What is Missing
+              <div className="grid grid-cols-1 gap-2.5 text-xs md:grid-cols-2">
+                <div className="rounded-xl border border-rule bg-paper p-3">
+                  <span className="mb-1 block text-[11px] font-semibold text-slate-text">
+                    What is missing
                   </span>
-                  <p className="text-[#171714] leading-relaxed">
+                  <p className="leading-relaxed text-ink">
                     {omission.missing_protection}
                   </p>
                 </div>
 
-                <div className="rounded-[6px] border border-[#D8D2C6]/60 bg-[#F3F0E8]/40 p-3">
-                  <span className="font-mono text-[10px] font-bold uppercase text-[#C53B36] block mb-1">
-                    Practical Exposure
+                <div className="rounded-xl border border-rule bg-paper p-3">
+                  <span className="mb-1 block text-[11px] font-semibold text-status-danger">
+                    Practical exposure
                   </span>
-                  <p className="text-[#646158] leading-relaxed">
+                  <p className="leading-relaxed text-slate-text">
                     {omission.practical_risk}
                   </p>
                 </div>
               </div>
 
-              {/* Action Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#D8D2C6]/50 pt-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3">
                 <button
                   type="button"
                   onClick={() => setExpandedIndex(isExpanded ? null : idx)}
-                  className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#3157D5] hover:underline"
+                  aria-expanded={isExpanded}
+                  className="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap text-xs font-medium text-evidence-blue hover:underline focus-visible:outline-2 focus-visible:outline-primary"
                 >
-                  <FilePlus className="h-3.5 w-3.5" />
-                  <span>{isExpanded ? "Hide Suggested Clause" : "View Suggested Protective Clause"}</span>
-                  {isExpanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+                  <FilePlus className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {isExpanded
+                      ? "Hide suggested clause"
+                      : "View suggested protective clause"}
+                  </span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className={`h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${
+                      isExpanded ? "rotate-180" : ""
+                    }`}
+                  />
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => handleCopyEmail(omission.title, omission.suggested_clause, idx)}
-                  className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[#171714] border border-[#D8D2C6] px-2.5 py-1 rounded-[4px] hover:bg-[#F3F0E8] transition-colors"
+                  onClick={() =>
+                    handleCopyEmail(
+                      omission.title,
+                      omission.suggested_clause,
+                      idx
+                    )
+                  }
+                  className="btn-clause-glass inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   {copiedEmailIndex === idx ? (
                     <>
-                      <Check className="h-3 w-3 text-[#2E7D4F]" />
-                      <span className="text-[#2E7D4F]">Email Copied!</span>
+                      <Check className="h-3.5 w-3.5 text-status-success" aria-hidden="true" />
+                      <span className="text-status-success">Email copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3 w-3" />
-                      <span>Draft Inclusion Request Email</span>
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Draft inclusion email</span>
                     </>
                   )}
                 </button>
               </div>
 
-              {/* Expandable Suggested Clause */}
-              {isExpanded && (
-                <div className="rounded-[6px] border border-[#D8D2C6] bg-[#FFFDF7] p-3.5 space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] font-bold uppercase text-[#2E7D4F]">
-                      Recommended Standard Language to Add:
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => handleCopyClause(omission.suggested_clause, idx)}
-                      className="inline-flex items-center gap-1 text-[11px] font-mono text-[#3157D5] hover:underline"
-                    >
-                      {copiedIndex === idx ? (
-                        <>
-                          <Check className="h-3 w-3 text-[#2E7D4F]" />
-                          <span className="text-[#2E7D4F]">Copied Clause</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="h-3 w-3" />
-                          <span>Copy Clause</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                  <blockquote className="font-['Georgia',serif] text-[13px] italic leading-relaxed text-[#171714] border-l-2 border-[#2E7D4F] pl-3 py-0.5">
-                    &ldquo;{omission.suggested_clause}&rdquo;
-                  </blockquote>
+              <div
+                className="accordion-content"
+                data-open={isExpanded ? "true" : "false"}
+              >
+                <div className="accordion-inner">
+                  {isExpanded && (
+                    <div className="mt-1 space-y-2 rounded-xl border border-rule bg-paper p-3.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-status-success">
+                          Suggested protective language
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopyClause(omission.suggested_clause, idx)
+                          }
+                          className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-medium text-evidence-blue hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+                        >
+                          {copiedIndex === idx ? (
+                            <>
+                              <Check className="h-3 w-3 text-status-success" aria-hidden="true" />
+                              <span className="text-status-success">
+                                Copied clause
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3 w-3" aria-hidden="true" />
+                              <span>Copy clause</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                      <blockquote className="border-l-2 border-status-success py-0.5 pl-3 text-[13px] leading-relaxed text-ink">
+                        &ldquo;{omission.suggested_clause}&rdquo;
+                      </blockquote>
+                    </div>
+                  )}
                 </div>
-              )}
+              </div>
             </article>
           );
         })}

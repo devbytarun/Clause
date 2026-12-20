@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Search, X, ArrowRight } from "lucide-react";
 import type { PageSearchHit } from "@/lib/documents/repository";
 
 export function PageSearch({
@@ -36,7 +37,10 @@ export function PageSearch({
 
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(e.target as Node)
+      ) {
         setOpen(false);
       }
     }
@@ -77,19 +81,10 @@ export function PageSearch({
   return (
     <div ref={containerRef} className="relative w-full">
       <div className="relative flex items-center">
-        <svg
+        <Search
           className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-stone"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-          />
-        </svg>
+          aria-hidden="true"
+        />
         <input
           type="search"
           value={query}
@@ -97,31 +92,35 @@ export function PageSearch({
             if (hits !== null || query.trim().length >= 2) setOpen(true);
           }}
           onChange={(e) => handleChange(e.target.value)}
-          placeholder="Search text in PDF…"
+          placeholder="Search PDF text"
           aria-label="Search document text"
-          className="h-8 w-full rounded-md border border-hairline-strong bg-canvas pl-8 pr-7 text-xs outline-none placeholder:text-muted focus:border-primary focus:ring-1 focus:ring-primary"
+          className="h-9 w-full rounded-lg border border-hairline-strong bg-surface/80 pl-8 pr-7 text-xs text-ink transition-colors placeholder:text-stone hover:bg-surface focus-visible:border-primary focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:h-8"
         />
         {query.length > 0 && (
           <button
             type="button"
             onClick={handleClear}
             aria-label="Clear search"
-            className="absolute right-2 flex h-4 w-4 items-center justify-center rounded-full text-stone hover:bg-hairline hover:text-ink"
+            className="absolute right-1.5 flex h-5 w-5 items-center justify-center rounded-md text-stone transition-colors hover:bg-surface-deep hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
           >
-            ×
+            <X className="h-3 w-3" />
           </button>
         )}
       </div>
 
       {open && (loading || hits !== null) && (
-        <div className="absolute right-0 top-full z-30 mt-1.5 w-72 max-h-72 overflow-y-auto rounded-lg border border-hairline-soft bg-canvas shadow-modal sm:w-80">
-          <div className="border-b border-hairline-soft bg-surface px-3 py-1.5 text-[11px] font-medium text-stone flex items-center justify-between">
-            <span>Search Results</span>
-            {hits && <span>{hits.length} matches</span>}
+        <div className="glass-elevated animate-panel-enter absolute left-0 right-0 top-full z-30 mt-1.5 max-h-72 overflow-y-auto rounded-xl motion-reduce:animate-none sm:left-auto sm:w-80">
+          <div className="flex items-center justify-between border-b border-rule bg-surface-deep/75 px-3 py-2 text-[11px] font-medium text-slate-text">
+            <span>Search results</span>
+            {hits && <span className="tabular-nums">{hits.length} matches</span>}
           </div>
-          {loading && <p className="p-3 text-xs text-steel">Searching pages…</p>}
+          {loading && (
+            <p className="p-3.5 text-xs text-slate-text">Searching pages…</p>
+          )}
           {!loading && hits !== null && hits.length === 0 && (
-            <p className="p-4 text-xs text-steel text-center">No matches found in this document.</p>
+            <p className="p-4 text-center text-xs text-slate-text">
+              No matches found in this document.
+            </p>
           )}
           {!loading &&
             hits?.map((hit) => (
@@ -132,13 +131,16 @@ export function PageSearch({
                   onJump(hit.pageNumber);
                   setOpen(false);
                 }}
-                className="block w-full border-b border-hairline-soft p-2.5 text-left transition-colors last:border-0 hover:bg-surface focus-visible:outline-none focus-visible:bg-surface focus-visible:ring-1 focus-visible:ring-primary"
+                className="block w-full border-b border-rule p-3 text-left transition-colors last:border-0 hover:bg-surface/80 focus-visible:bg-surface/80 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
               >
-                <div className="mb-0.5 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wide text-primary">
+                <div className="mb-1 flex items-center justify-between">
+                  <span className="text-xs font-semibold text-primary tabular-nums">
                     Page {hit.pageNumber}
                   </span>
-                  <span className="text-[10px] text-stone">Jump →</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-stone">
+                    <span>Jump</span>
+                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  </span>
                 </div>
                 <span className="line-clamp-2 block text-xs leading-relaxed text-ink-tint">
                   {hit.snippet}

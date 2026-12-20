@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Loader2 } from "lucide-react";
 import { errorMessage } from "@/lib/error-codes";
 import { removeCachedPdf } from "@/lib/client/idb-pdf-cache";
 import { DeleteModal } from "@/components/ui/delete-modal";
@@ -65,7 +66,7 @@ export function DocumentActions({
   return (
     <div className="flex items-center gap-2">
       {error && (
-        <span role="alert" className="font-mono text-[11px] text-[#C53B36]">
+        <span role="alert" className="text-xs text-status-danger">
           {error}
         </span>
       )}
@@ -74,7 +75,7 @@ export function DocumentActions({
           type="button"
           onClick={handleRetry}
           disabled={busy !== null}
-          className="rounded-[6px] border border-[#D8D2C6] bg-[#FFFDF7] px-3 py-1 font-mono text-[11px] font-bold text-[#171714] transition-colors hover:bg-[#F3F0E8] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3157D5]"
+          className="btn-clause-glass min-h-9 whitespace-nowrap rounded-lg px-3 py-1 text-xs font-medium focus-visible:outline-2 focus-visible:outline-primary"
         >
           {busy === "retry" ? "Retrying…" : "Retry"}
         </button>
@@ -83,7 +84,7 @@ export function DocumentActions({
         type="button"
         onClick={() => setShowDeleteModal(true)}
         disabled={busy !== null}
-        className="rounded-[6px] border border-[#D8D2C6] bg-[#FFFDF7] px-3 py-1 font-mono text-[11px] font-bold text-[#646158] transition-colors hover:border-[#C53B36] hover:bg-[#C53B36]/10 hover:text-[#C53B36] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C53B36]"
+        className="min-h-9 whitespace-nowrap rounded-lg border border-rule bg-surface/65 px-3 py-1 text-xs font-medium text-slate-text transition-colors hover:border-status-danger/50 hover:bg-status-danger/12 hover:text-status-danger disabled:cursor-not-allowed disabled:opacity-45 focus-visible:outline-2 focus-visible:outline-status-danger"
       >
         {busy === "delete" ? "Deleting…" : "Delete"}
       </button>
@@ -121,16 +122,19 @@ export function StatusPoller({
     <span
       role="status"
       aria-live="polite"
-      className={`inline-flex items-center gap-1.5 rounded-[4px] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
+      className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium ${
         status === "ready"
-          ? "border border-[#2E7D4F]/30 bg-[#2E7D4F]/10 text-[#2E7D4F]"
+          ? "border-status-success/30 bg-status-success/10 text-status-success"
           : status === "failed"
-            ? "border border-[#C53B36]/30 bg-[#C53B36]/10 text-[#C53B36]"
-            : "border border-[#B87316]/30 bg-[#B87316]/10 text-[#B87316]"
+            ? "border-status-danger/30 bg-status-danger/10 text-status-danger"
+            : "border-status-warning/30 bg-status-warning/10 text-status-warning"
       }`}
     >
       {active && (
-        <span className="h-1.5 w-1.5 animate-ping rounded-full bg-[#B87316]" />
+        <Loader2
+          className="h-3 w-3 animate-spin motion-reduce:animate-none"
+          aria-hidden="true"
+        />
       )}
       {status === "ready" && "Ready"}
       {status === "queued" && "Queued…"}

@@ -1,3 +1,5 @@
+"use client";
+
 import type { VerifiedSource } from "@/lib/schemas/workspace";
 
 const STATE_META: Record<
@@ -6,23 +8,27 @@ const STATE_META: Record<
 > = {
   verified: {
     label: "Verified",
-    className: "border-[#2E7D4F]/30 bg-[#2E7D4F]/10 text-[#2E7D4F]",
+    className:
+      "border-status-success/30 bg-status-success/10 text-status-success",
     title: "This exact text was found on the cited page.",
   },
   verified_fuzzy: {
     label: "Verified",
-    className: "border-[#2E7D4F]/30 bg-[#2E7D4F]/10 text-[#2E7D4F]",
+    className:
+      "border-status-success/30 bg-status-success/10 text-status-success",
     title: "Found on the cited page allowing for minor extraction spacing.",
   },
   page_corrected: {
     label: "Corrected page",
-    className: "border-[#B87316]/30 bg-[#B87316]/10 text-[#B87316]",
+    className:
+      "border-status-warning/30 bg-status-warning/10 text-status-warning",
     title: "Quote found on a different page than cited.",
   },
   unverified: {
     label: "Unverified",
-    className: "border-[#C53B36]/30 bg-[#C53B36]/10 text-[#C53B36]",
-    title: "This reference could not be found in document text. Treat with caution.",
+    className: "border-status-danger/30 bg-status-danger/10 text-status-danger",
+    title:
+      "This reference could not be found in document text. Treat with caution.",
   },
 };
 
@@ -42,7 +48,7 @@ export function VerificationBadge({
   return (
     <span
       title={meta.title}
-      className={`inline-flex items-center gap-1 rounded-[4px] border px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide ${meta.className}`}
+      className={`inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium ${meta.className}`}
     >
       {source.verification === "verified" ||
       source.verification === "verified_fuzzy"
@@ -55,6 +61,17 @@ export function VerificationBadge({
   );
 }
 
+export function dispatchPageJump(page: number) {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(
+    new CustomEvent("clause:jump-page", { detail: { page } })
+  );
+  const url = new URL(window.location.href);
+  url.searchParams.set("page", String(page));
+  url.hash = "page-panel";
+  window.history.replaceState(null, "", url.toString());
+}
+
 export function PageBadgeLink({
   documentId,
   page,
@@ -65,7 +82,11 @@ export function PageBadgeLink({
   return (
     <a
       href={`/documents/${documentId}?page=${page}#page-panel`}
-      className="inline-flex items-center rounded-[4px] border border-[#D8D2C6] bg-[#FFFDF7] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#171714] no-underline transition-colors hover:bg-[#F3F0E8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3157D5]"
+      onClick={(e) => {
+        e.preventDefault();
+        dispatchPageJump(page);
+      }}
+      className="inline-flex min-h-7 items-center gap-1 rounded-md border border-hairline-strong bg-surface px-2.5 py-0.5 text-xs font-semibold text-evidence-blue no-underline transition-colors hover:border-evidence-blue/60 hover:bg-evidence-blue/10 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-primary tabular-nums"
     >
       Page {page}
     </a>

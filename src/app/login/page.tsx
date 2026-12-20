@@ -1,27 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { BrandMark } from "@/components/ui/brand-mark";
+import { SiteFooter } from "@/components/ui/site-footer";
 
 export const dynamic = "force-dynamic";
-
-export const metadata: Metadata = { title: "Workspace — Clause" };
+export const metadata: Metadata = { title: "Workspace - Clause" };
 
 export default function LoginPage() {
-
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[#F3F0E8] px-6 py-16 text-[#171714]">
-      <Link href="/" className="font-['Georgia',serif] mb-8 text-3xl font-bold tracking-tight text-[#171714] no-underline">
-        Clause<span className="text-[#F04D35]">.</span>
-      </Link>
-      <p className="mb-5 max-w-sm text-center text-sm text-[#646158]">
-        Login has been removed. Clause now opens a local workspace and saves PDFs on this machine.
-      </p>
-      <Link href="/dashboard" className="rounded-[6px] bg-[#F04D35] px-6 py-3 text-sm font-bold text-[#FFFDF7] no-underline">
-        Open workspace
-      </Link>
-
-      <footer className="mt-8 text-center font-mono text-[11px] text-[#989388]">
-        © {new Date().getFullYear()} Clause · Machine-Validated Contract Intelligence
-      </footer>
-    </main>
+    <div className="obsidian-stage flex min-h-screen flex-col bg-paper text-ink">
+      <main className="flex flex-1 flex-col items-center justify-center px-6 py-16">
+        <div className="glass-panel w-full max-w-md rounded-2xl p-8 text-center">
+          <div className="mb-6 flex justify-center">
+            <BrandMark size="lg" />
+          </div>
+          <h1 className="font-display text-2xl font-medium tracking-tight text-ink">
+            Local workspace ready
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-slate-text">
+            Sign-in is not required. Clause opens directly into your local
+            workspace and caches uploaded PDFs on this device.
+          </p>
+          <Link
+            href="/dashboard"
+            className="btn-clause-primary mt-7 inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span>Open workspace</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </main>
+      <SiteFooter compact />
+    </div>
   );
 }

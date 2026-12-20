@@ -15,8 +15,8 @@ export function EvidenceQuote({
 }) {
   const displayPage = source.correctedPage ?? source.page;
   return (
-    <div className="mt-2.5 rounded-[6px] border border-[#D8D2C6] bg-[#F3F0E8]/40 p-3">
-      <blockquote className="mb-2 border-l-2 border-[#3157D5] pl-2.5 text-[12px] font-['Georgia',serif] italic leading-relaxed text-[#171714]">
+    <div className="mt-3 rounded-xl border border-rule bg-paper p-3.5">
+      <blockquote className="mb-2.5 border-l-2 border-evidence-blue pl-3 text-[13px] leading-relaxed text-ink">
         &ldquo;{source.quote}&rdquo;
       </blockquote>
       <div className="flex flex-wrap items-center gap-2 pt-0.5">

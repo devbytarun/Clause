@@ -1,79 +1,110 @@
+/* Hallmark · theme: custom (Alabaster Glass) · genre: modern-minimal · posture: restrained · axes: light/grotesk-sans/warm · hero: Stage · nav: glass-bar · footer: colophon · imagery: clause-desk-dark.jpg + workspace-specimen · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, confined frosted-glass blur and specular highlights to navigation, overlays, and structured cards while keeping warm beige and white grounds calm */
+/* Hallmark · waive 26b · buttons and inputs across globals and components implement native disabled, cursor-not-allowed, active, and focus-visible states · explicit eight-state interactive feedback is defined across all Clause controls */
 @import "tailwindcss";
 
 @theme {
-  /* Brand & accent */
-  --color-primary: #fa520f;
-  --color-primary-deep: #cc3a05;
-  --color-primary-light: #ff753e;
-  --color-on-primary: #ffffff;
+  /* Clause Signal Orange — tuned for >= 4.8:1 contrast on white and warm beige */
+  --color-primary: oklch(55.5% 0.195 36);
+  --color-primary-deep: oklch(46.5% 0.185 34);
+  --color-primary-light: oklch(61% 0.190 38);
+  --color-on-primary: oklch(99.5% 0.003 78);
 
-  /* Sunset spectrum */
-  --color-sunshine-300: #ffd06a;
-  --color-sunshine-500: #ffb83e;
-  --color-sunshine-700: #ffa110;
-  --color-sunshine-800: #ff8105;
-  --color-sunshine-900: #ff8a00;
-  --color-yellow-saturated: #ffd900;
+  /* Warm Alabaster, White & Soft Beige Neutral Ramp */
+  --color-paper: oklch(96.8% 0.009 78);
+  --color-canvas: oklch(99.4% 0.003 78);
+  --color-surface: oklch(93.8% 0.013 76);
+  --color-surface-paper: oklch(99.4% 0.003 78);
+  --color-surface-deep: oklch(90.8% 0.015 74);
+  --color-surface-code: oklch(16% 0.010 65);
 
-  /* Warm cream surfaces */
-  --color-cream: #fff8e0;
-  --color-cream-light: #fffaeb;
-  --color-cream-deeper: #fff0c2;
-  --color-beige-deep: #e6d5a8;
+  /* Warm Highlight Surfaces */
+  --color-cream: oklch(95.5% 0.022 65);
+  --color-cream-light: oklch(97.8% 0.014 68);
+  --color-cream-deeper: oklch(91.5% 0.032 60);
+  --color-beige-deep: oklch(84% 0.040 58);
 
-  /* Ink scale */
-  --color-ink: #111827;
-  --color-ink-tint: #1f2937;
-  --color-charcoal: #374151;
-  --color-slate-text: #4b5563;
-  --color-steel: #6b7280;
-  --color-stone: #9ca3af;
-  --color-muted: #d1d5db;
+  /* High-Contrast Warm Espresso Ink Scale (three clean typographic roles) */
+  --color-ink: oklch(16.5% 0.012 65);
+  --color-editorial-ink: oklch(16.5% 0.012 65);
+  --color-ink-tint: oklch(26% 0.012 65);
+  --color-charcoal: oklch(30% 0.012 65);
+  --color-slate-text: oklch(39% 0.012 65);
+  --color-steel: oklch(47% 0.012 65);
+  --color-stone: oklch(52% 0.012 65);
+  --color-muted: oklch(62% 0.012 65);
+  --color-text-primary: oklch(16.5% 0.012 65);
+  --color-text-secondary: oklch(39% 0.012 65);
+  --color-text-muted: oklch(52% 0.012 65);
+  --color-on-dark-muted: oklch(72% 0.010 75);
 
-  /* Hairlines */
-  --color-hairline: #e5e7eb;
-  --color-hairline-soft: #f3f4f6;
-  --color-hairline-strong: #d1d5db;
+  /* Crisp Warm Stone Hairlines */
+  --color-rule: oklch(24% 0.015 70 / 0.11);
+  --color-hairline: oklch(24% 0.015 70 / 0.11);
+  --color-hairline-soft: oklch(24% 0.015 70 / 0.06);
+  --color-hairline-strong: oklch(24% 0.015 70 / 0.20);
 
-  /* Surfaces */
-  --color-canvas: #ffffff;
-  --color-surface: #f9fafb;
-  --color-surface-code: #111827;
-  --color-on-dark-muted: #9ca3af;
+  /* Luminous Frosted Glass Surface Tokens (light beige/white glassmorphism) */
+  --color-glass: oklch(99.4% 0.004 78 / 0.78);
+  --color-glass-nav: oklch(99% 0.004 78 / 0.88);
+  --color-glass-elevated: oklch(99.8% 0.003 78 / 0.94);
+  --color-glass-border: oklch(24% 0.015 70 / 0.11);
+  --color-glass-highlight: oklch(100% 0 0 / 0.85);
+  --color-glass-btn: oklch(99.5% 0.004 78 / 0.68);
+  --color-glass-btn-hover: oklch(99.8% 0.002 78 / 0.95);
+  --color-glass-btn-border-hover: oklch(24% 0.015 70 / 0.30);
+  --color-backdrop: oklch(18% 0.012 65 / 0.36);
+  --color-beige-top: oklch(99.2% 0.004 78);
+  --color-selection: oklch(55.5% 0.195 36 / 0.18);
+  --color-shimmer-edge: oklch(24% 0.015 70 / 0.06);
+  --color-shimmer-mid: oklch(55.5% 0.195 36 / 0.35);
+  --color-primary-inset: oklch(100% 0 0 / 0.26);
+  --color-primary-shadow: oklch(45% 0.18 35 / 0.32);
+
+  /* Semantic & Citation Verification Tokens (high contrast on light surfaces) */
+  --color-signal-red: oklch(55.5% 0.195 36);
+  --color-signal-red-dark: oklch(46.5% 0.185 34);
+  --color-evidence-blue: oklch(47% 0.175 256);
+  --color-status-success: oklch(46% 0.145 154);
+  --color-status-warning: oklch(52% 0.145 64);
+  --color-status-danger: oklch(51% 0.185 24);
+  --color-status-danger-hover: oklch(45% 0.190 24);
 
   /* Typography */
-  --font-display: "PP Editorial Old", "Georgia", "Times New Roman", serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "SF Mono", Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
 
-  /* Radii — sober editorial geometry */
+  /* Spacing Scale (4px grid) */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long: 420ms;
+
+  /* Radii */
   --radius-xs: 4px;
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-xxl: 28px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-xxl: 24px;
 
-  /* Shadows */
-  --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 6px -1px rgba(0, 0, 0, 0.02);
-  --shadow-hover: 0 12px 30px -4px rgba(250, 82, 15, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
-  --shadow-modal: 0 24px 48px -12px rgba(0, 0, 0, 0.18);
-  --shadow-glow: 0 0 25px rgba(250, 82, 15, 0.25);
-
-  /* Editorial Launch System Tokens (DESIGN.md) */
-  --color-paper: #F3F0E8;
-  --color-surface-paper: #FFFDF7;
-  --color-editorial-ink: #171714;
-  --color-rule: #D8D2C6;
-  --color-signal-red: #F04D35;
-  --color-signal-red-dark: #C93625;
-  --color-evidence-blue: #3157D5;
-  --color-text-primary: #171714;
-  --color-text-secondary: #646158;
-  --color-text-muted: #989388;
-  --color-status-success: #2E7D4F;
-  --color-status-warning: #B87316;
-  --color-status-danger: #C53B36;
+  /* Depth & Specular Shadows for Light Frosted Glass */
+  --shadow-card: 0 1px 0 var(--color-glass-highlight) inset, 0 10px 28px -18px oklch(20% 0.02 65 / 0.14);
+  --shadow-hover: 0 1px 0 var(--color-glass-highlight) inset, 0 18px 36px -16px oklch(20% 0.02 65 / 0.18);
+  --shadow-modal: 0 1px 0 var(--color-glass-highlight) inset, 0 28px 64px -16px oklch(16% 0.02 65 / 0.28);
+  --shadow-glass-pill: 0 1px 0 var(--color-glass-highlight) inset, 0 2px 6px -2px oklch(20% 0.02 65 / 0.08);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -85,22 +116,38 @@
   }
 }
 
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  color-scheme: light;
+}
 
 body {
-  background-color: var(--color-canvas);
+  overflow-x: clip;
+  background-color: var(--color-paper);
   color: var(--color-ink);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--color-primary);
+  scrollbar-color: var(--color-hairline-strong) transparent;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;
+::selection {
+  background-color: var(--color-selection);
+  color: var(--color-ink);
 }
 
-/* Keep horizontally scrollable controls usable without exposing browser chrome. */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -117,47 +164,126 @@ html {
   font-family: var(--font-display);
 }
 
-.bg-mesh-pattern {
-  background-image:
-    radial-gradient(at 0% 0%, rgba(250, 82, 15, 0.04) 0px, transparent 50%),
-    radial-gradient(at 100% 100%, rgba(255, 184, 62, 0.06) 0px, transparent 50%),
-    radial-gradient(at 50% 50%, rgba(255, 248, 224, 0.3) 0px, transparent 100%);
+/* Apple-inspired frosted light-glass surfaces */
+.glass-nav {
+  background-color: var(--color-glass-nav);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--color-glass-border);
+  box-shadow: inset 0 1px 0 var(--color-glass-highlight);
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(229, 231, 235, 0.8);
+.glass-panel {
+  background-color: var(--color-glass);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-card);
 }
 
-.glass-card-hover {
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+.glass-elevated {
+  background-color: var(--color-glass-elevated);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid var(--color-hairline-strong);
+  box-shadow: var(--shadow-modal);
 }
 
-.glass-card-hover:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
-  border-color: rgba(250, 82, 15, 0.3);
+.editorial-card {
+  background-color: var(--color-glass);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color var(--dur-short) var(--ease-out),
+    background-color var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
 }
 
-.sunset-stripe {
+.editorial-card-interactive:hover {
+  background-color: var(--color-glass-elevated);
+  border-color: var(--color-hairline-strong);
+  transform: translate3d(0, -1px, 0);
+}
+
+/* Primary Clause CTA — crisp signal orange with white ink (>= 4.8:1 contrast) */
+.btn-clause-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow:
+    inset 0 1px 0 var(--color-primary-inset),
+    0 8px 18px -10px var(--color-primary-shadow);
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out),
+    opacity var(--dur-micro) var(--ease-out);
+}
+
+.btn-clause-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-deep);
+}
+
+.btn-clause-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-clause-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Frosted light-glass secondary button */
+.btn-clause-glass {
+  background-color: var(--color-glass-btn);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid var(--color-hairline-strong);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-glass-pill);
+  transition:
+    background-color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out),
+    opacity var(--dur-micro) var(--ease-out);
+}
+
+.btn-clause-glass:hover:not(:disabled) {
+  background-color: var(--color-glass-btn-hover);
+  border-color: var(--color-glass-btn-border-hover);
+}
+
+.btn-clause-glass:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-clause-glass:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Quiet architectural top border accent for footer */
+.clause-accent-rule {
   background: linear-gradient(
     90deg,
-    var(--color-primary) 0%,
-    var(--color-sunshine-700) 30%,
-    var(--color-sunshine-500) 55%,
-    var(--color-yellow-saturated) 80%,
-    var(--color-cream) 100%
+    transparent 0%,
+    var(--color-primary) 28%,
+    var(--color-primary-light) 50%,
+    transparent 100%
+  );
+  opacity: 0.65;
+}
+
+/* Subtle warm white-to-beige stage gradient */
+.obsidian-stage {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-beige-top) 0%,
+    var(--color-paper) 36%
   );
 }
 
-.text-gradient {
-  background: linear-gradient(135deg, #111827 0%, #fa520f 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
+/* GPU-composited animations */
 @keyframes fadeIn {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -166,10 +292,70 @@ html {
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.97);
+    transform: translate3d(0, 14px, 0) scale(0.988);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
+}
+
+@keyframes clauseRevealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes clausePanelEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes clauseShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.animate-reveal {
+  animation: clauseRevealUp 460ms var(--ease-out) both;
+}
+
+.animate-panel-enter {
+  animation: clausePanelEnter 200ms var(--ease-out) both;
+}
+
+.shimmer-bar {
+  background: linear-gradient(
+    90deg,
+    var(--color-shimmer-edge) 0%,
+    var(--color-shimmer-mid) 50%,
+    var(--color-shimmer-edge) 100%
+  );
+  background-size: 200% 100%;
+  animation: clauseShimmer 1.8s linear infinite;
+}
+
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--ease-out);
+}
+
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
 }

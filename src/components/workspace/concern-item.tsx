@@ -1,11 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { 
-  GitPullRequest, 
-  ChevronDown, 
-  ChevronUp
-} from "lucide-react";
+import { GitPullRequest, ChevronDown } from "lucide-react";
 import type { Concern } from "@/lib/schemas/analysis";
 import type { VerifiedSource } from "@/lib/schemas/workspace";
 import { EvidenceQuote } from "./evidence-quote";
@@ -19,88 +15,110 @@ interface ConcernItemProps {
 export function ConcernItem({ documentId, concern }: ConcernItemProps) {
   const [showRedline, setShowRedline] = useState(false);
 
+  const priorityAccent =
+    concern.priority === "high"
+      ? "border-l-status-danger"
+      : concern.priority === "moderate"
+        ? "border-l-status-warning"
+        : "border-l-stone";
+
+  const priorityLabel =
+    concern.priority === "high"
+      ? "text-status-danger"
+      : concern.priority === "moderate"
+        ? "text-status-warning"
+        : "text-slate-text";
+
   return (
-    <article className="rounded-[8px] border border-[#D8D2C6] bg-[#FFFDF7] p-4 shadow-xs space-y-3 transition-all hover:border-[#989388]">
-      {/* Header */}
-      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <h3 className="font-['Georgia',serif] text-[15px] font-bold text-[#171714]">
+    <article
+      className={`glass-panel rounded-2xl border-l-2 ${priorityAccent} space-y-3.5 p-4 sm:p-5`}
+    >
+      <header className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+        <h3 className="font-display text-base font-medium leading-snug text-ink">
           {concern.title}
         </h3>
         <span
-          className={`font-mono text-[10px] font-bold uppercase px-2 py-0.5 rounded-[4px] w-fit ${
-            concern.priority === "high"
-              ? "bg-[#C53B36]/10 text-[#C53B36] border border-[#C53B36]/20"
-              : concern.priority === "moderate"
-                ? "bg-[#B87316]/10 text-[#B87316] border border-[#B87316]/20"
-                : "bg-[#646158]/10 text-[#646158] border border-[#D8D2C6]"
-          }`}
+          className={`shrink-0 text-xs font-medium capitalize ${priorityLabel}`}
         >
-          {concern.priority} Attention
+          {concern.priority} attention
         </span>
       </header>
 
-      {/* Tripartite Grid */}
-      <div className="grid gap-2 text-[12px] md:grid-cols-3">
-        <div className="rounded-[6px] border border-[#D8D2C6]/60 bg-[#F3F0E8]/40 p-2.5">
-          <p className="mb-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#2E7D4F]">
-            1. Document Fact
+      <div className="grid gap-2.5 text-xs md:grid-cols-3">
+        <div className="rounded-xl border border-rule bg-paper p-3">
+          <p className="mb-1 text-[11px] font-semibold text-status-success">
+            Document fact
           </p>
-          <p className="leading-relaxed text-[#171714]">{concern.document_fact}</p>
+          <p className="leading-relaxed text-ink">
+            {concern.document_fact}
+          </p>
         </div>
-        <div className="rounded-[6px] border border-[#D8D2C6]/60 bg-[#F3F0E8]/40 p-2.5">
-          <p className="mb-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#646158]">
-            2. Interpretation
+        <div className="rounded-xl border border-rule bg-paper p-3">
+          <p className="mb-1 text-[11px] font-semibold text-ink">
+            Interpretation
           </p>
-          <p className="leading-relaxed text-[#646158]">{concern.interpretation}</p>
+          <p className="leading-relaxed text-slate-text">
+            {concern.interpretation}
+          </p>
         </div>
-        <div className="rounded-[6px] border border-[#D8D2C6]/60 bg-[#F3F0E8]/40 p-2.5">
-          <p className="mb-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#B87316]">
-            3. Uncertainty
+        <div className="rounded-xl border border-rule bg-paper p-3">
+          <p className="mb-1 text-[11px] font-semibold text-status-warning">
+            Uncertainty
           </p>
-          <p className="leading-relaxed text-[#646158]">{concern.uncertainty}</p>
+          <p className="leading-relaxed text-slate-text">
+            {concern.uncertainty}
+          </p>
         </div>
       </div>
 
-      {/* Plain English */}
-      <p className="text-[13px] leading-relaxed text-[#646158]">
-        <strong className="text-[#171714]">Plain English:</strong> {concern.plain_english}
+      <p className="text-[13px] leading-relaxed text-slate-text">
+        <strong className="font-semibold text-ink">In plain terms:</strong>{" "}
+        {concern.plain_english}
       </p>
 
-      {/* Citation Quote */}
       <EvidenceQuote documentId={documentId} source={concern.source} />
 
-      {/* Counter-Offer Toggle Action */}
-      <div className="border-t border-[#D8D2C6]/60 pt-2.5 flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule pt-3">
         <button
           type="button"
-          onClick={() => setShowRedline(!showRedline)}
-          className={`inline-flex items-center gap-1.5 rounded-[6px] px-3 py-1.5 text-[12px] font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3157D5] ${
+          onClick={() => setShowRedline((v) => !v)}
+          aria-expanded={showRedline}
+          className={`inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-primary active:scale-[0.985] ${
             showRedline
-              ? "bg-[#171714] text-[#FFFDF7]"
-              : "border border-[#F04D35] bg-[#F04D35]/5 text-[#F04D35] hover:bg-[#F04D35] hover:text-[#FFFDF7]"
+              ? "bg-ink text-canvas"
+              : "border border-primary/40 bg-cream-light text-primary-deep hover:border-primary hover:bg-primary hover:text-on-primary"
           }`}
         >
-          <GitPullRequest className="h-3.5 w-3.5" />
-          <span>{showRedline ? "Hide Counter-Proposal" : "Propose Redline & Counter-Offer"}</span>
-          {showRedline ? <ChevronUp className="h-3 w-3 ml-0.5" /> : <ChevronDown className="h-3 w-3 ml-0.5" />}
+          <GitPullRequest className="h-3.5 w-3.5" aria-hidden="true" />
+          <span>
+            {showRedline ? "Hide counter-proposal" : "Propose redline & email"}
+          </span>
+          <ChevronDown
+            aria-hidden="true"
+            className={`h-3.5 w-3.5 transition-transform duration-200 motion-reduce:transition-none ${
+              showRedline ? "rotate-180" : ""
+            }`}
+          />
         </button>
-
-        <span className="font-mono text-[10px] text-[#989388]">
-          READY-TO-SEND EMAIL
-        </span>
       </div>
 
-      {/* Redline Panel Drawer */}
-      {showRedline && (
-        <div className="mt-3 pt-1">
-          <RedlinePanel
-            concernTitle={concern.title}
-            originalQuote={concern.source.quote}
-            redline={concern.redline}
-            onClose={() => setShowRedline(false)}
-          />
+      <div
+        className="accordion-content"
+        data-open={showRedline ? "true" : "false"}
+      >
+        <div className="accordion-inner">
+          {showRedline && (
+            <div className="pt-2">
+              <RedlinePanel
+                concernTitle={concern.title}
+                originalQuote={concern.source.quote}
+                redline={concern.redline}
+                onClose={() => setShowRedline(false)}
+              />
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </article>
   );
 }

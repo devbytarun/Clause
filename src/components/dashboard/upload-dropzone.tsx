@@ -4,7 +4,14 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { errorMessage } from "@/lib/error-codes";
 import { cachePdf } from "@/lib/client/idb-pdf-cache";
-import { UploadCloud, ShieldAlert, FileText, Loader2, AlertCircle, X } from "lucide-react";
+import {
+  UploadCloud,
+  ShieldAlert,
+  FileText,
+  Loader2,
+  AlertCircle,
+  X,
+} from "lucide-react";
 
 const CONSENT_KEY = "clause-upload-consent-v1";
 
@@ -22,10 +29,12 @@ export function UploadDropzone() {
   const consent = override ?? storedConsent;
   const [dragging, setDragging] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [selectedName, setSelectedName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function upload(file: File) {
     setError(null);
+    setSelectedName(file.name);
     setBusy(true);
     try {
       const form = new FormData();
@@ -39,6 +48,7 @@ export function UploadDropzone() {
         );
         if (!proceed) {
           setBusy(false);
+          setSelectedName(null);
           return;
         }
         res = await fetch("/api/documents?confirm=1", {
@@ -49,7 +59,6 @@ export function UploadDropzone() {
 
       if (res.status === 201) {
         const body = await res.json();
-        // Cache the PDF in IndexedDB so the viewer can render it locally
         await cachePdf(body.id, file).catch(() => undefined);
         router.push(`/documents/${body.id}`);
         return;
@@ -63,6 +72,7 @@ export function UploadDropzone() {
       setError(err instanceof Error ? err.message : "Upload failed");
     } finally {
       setBusy(false);
+      setSelectedName(null);
       if (inputRef.current) inputRef.current.value = "";
     }
   }
@@ -75,19 +85,22 @@ export function UploadDropzone() {
 
   if (!consent) {
     return (
-      <div className="rounded-[10px] border border-[#D8D2C6] bg-[#FFFDF7] p-6 shadow-xs">
-        <div className="flex items-start gap-4">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] bg-[#B87316]/10 text-[#B87316]">
-            <ShieldAlert className="h-5 w-5" />
+      <div className="glass-panel rounded-2xl p-6 sm:p-7">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-status-warning/30 bg-status-warning/12 text-status-warning">
+            <ShieldAlert className="h-5 w-5" aria-hidden="true" />
           </div>
           <div className="flex-1">
-            <h4 className="font-mono text-[11px] font-bold text-[#171714] uppercase tracking-wider mb-1">
-              Privacy & Document Processing Notice
-            </h4>
-            <p className="text-[13px] leading-relaxed text-[#646158] mb-3.5">
-              Your PDF stays in this browser&apos;s local storage. Only the extracted text is sent for AI analysis. Delete a document any time to remove all data.
+            <h3 className="font-display text-base font-medium text-ink">
+              Before you upload
+            </h3>
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-text">
+              Uploaded PDFs are stored locally on this server and cached in your
+              browser for viewing, while extracted text is sent to Gemini for
+              analysis. Delete any document at any time to erase its stored file,
+              pages, and chat history.
             </p>
-            <label className="inline-flex items-center gap-2.5 text-[13px] font-semibold text-[#171714] cursor-pointer hover:text-[#F04D35] transition-colors">
+            <label className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border border-hairline-strong bg-surface/70 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-primary/60 hover:bg-surface">
               <input
                 type="checkbox"
                 onChange={(e) => {
@@ -97,9 +110,11 @@ export function UploadDropzone() {
                   );
                   setOverride(e.target.checked);
                 }}
-                className="h-4 w-4 rounded-[4px] border-[#D8D2C6] text-[#F04D35] focus:ring-[#3157D5] cursor-pointer"
+                className="h-4 w-4 cursor-pointer rounded-sm border-hairline-strong bg-surface-deep text-primary accent-primary focus-visible:outline-2 focus-visible:outline-primary"
               />
-              <span>I understand and agree to proceed with document analysis</span>
+              <span>
+                I understand and agree to proceed with document analysis
+              </span>
             </label>
           </div>
         </div>
@@ -114,8 +129,12 @@ export function UploadDropzone() {
         role="button"
         tabIndex={0}
         aria-label="Upload PDF document"
-        onClick={() => inputRef.current?.click()}
-        onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && inputRef.current?.click()}
+        onClick={() => !busy && inputRef.current?.click()}
+        onKeyDown={(e) =>
+          !busy &&
+          (e.key === "Enter" || e.key === " ") &&
+          inputRef.current?.click()
+        }
         onDragOver={(e) => {
           e.preventDefault();
           setDragging(true);
@@ -126,45 +145,51 @@ export function UploadDropzone() {
           setDragging(false);
           handleFiles(e.dataTransfer.files);
         }}
-        className={`group relative cursor-pointer rounded-[10px] border-2 border-dashed p-8 sm:p-10 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3157D5] ${
+        className={`glass-panel group relative cursor-pointer overflow-hidden rounded-2xl border border-dashed p-6 text-center transition-[border-color,background-color,transform] duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-10 ${
           dragging
-            ? "border-[#F04D35] bg-[#F04D35]/5 ring-2 ring-[#F04D35]/20"
-            : "border-[#D8D2C6] bg-[#FFFDF7] hover:border-[#989388] hover:bg-[#FFFDF7]"
+            ? "scale-[1.004] border-primary bg-cream-light"
+            : "border-hairline-strong hover:border-primary/70 hover:bg-surface/75"
         }`}
       >
         {busy ? (
-          <div className="flex flex-col items-center justify-center py-4" role="status" aria-live="polite">
-            <div className="flex h-12 w-12 items-center justify-center rounded-[8px] bg-[#F04D35]/10 text-[#F04D35] mb-3">
-              <Loader2 className="h-6 w-6 animate-spin" />
+          <div
+            className="mx-auto flex max-w-md flex-col items-center justify-center py-3"
+            role="status"
+            aria-live="polite"
+          >
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-on-primary shadow-[inset_0_1px_0_var(--color-glass-highlight)]">
+              <Loader2 className="h-6 w-6 animate-spin motion-reduce:animate-none" />
             </div>
-            <p className="font-['Georgia',serif] text-base font-bold text-[#171714]">
-              Uploading & processing agreement…
+            <p className="font-display text-lg font-medium text-ink">
+              Uploading and queueing document…
             </p>
-            <p className="font-mono text-[11px] text-[#646158] mt-1">
-              Extracting pages, cross-checking citations & auditing omissions
-            </p>
+            {selectedName && (
+              <p className="mt-1 max-w-full truncate font-mono text-xs text-primary">
+                {selectedName}
+              </p>
+            )}
+            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-surface-deep">
+              <div className="shimmer-bar h-full w-full rounded-full" />
+            </div>
           </div>
         ) : (
           <div className="flex flex-col items-center">
-            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[8px] border border-[#D8D2C6] bg-[#F3F0E8] text-[#171714] transition-all group-hover:scale-105 group-hover:border-[#F04D35] group-hover:text-[#F04D35]">
-              <UploadCloud className="h-6 w-6" />
+            <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-rule bg-surface text-primary transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none">
+              <UploadCloud className="h-6 w-6" aria-hidden="true" />
             </div>
 
-            <h3 className="font-['Georgia',serif] text-lg font-bold text-[#171714]">
-              Upload an agreement for verified analysis
+            <h3 className="font-display text-lg font-medium text-ink sm:text-xl">
+              Drop a PDF agreement here
             </h3>
-            <p className="mt-1 text-[13px] text-[#646158]">
-              Drag & drop your PDF contract, offer letter, or NDA here, or click to browse
+            <p className="mt-1.5 max-w-md text-sm text-slate-text">
+              Supports contracts, offer letters, NDAs, and vendor drafts up to
+              20 MB.
             </p>
 
-            <div className="mt-4 inline-flex items-center gap-2 rounded-[6px] bg-[#F04D35] px-5 py-2.5 text-[13px] font-bold text-[#FFFDF7] shadow-xs transition-all hover:bg-[#C93625] active:scale-[0.96]">
-              <FileText className="h-4 w-4" />
-              <span>Choose PDF File</span>
+            <div className="btn-clause-primary mt-6 inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-xl px-5 py-2.5 text-sm font-semibold">
+              <FileText className="h-4 w-4" aria-hidden="true" />
+              <span>Choose PDF file</span>
             </div>
-
-            <p className="mt-4 font-mono text-[11px] text-[#989388]">
-              PDF format · Up to 20 MB · Character-level citation verification
-            </p>
           </div>
         )}
 
@@ -180,18 +205,19 @@ export function UploadDropzone() {
       {error && (
         <div
           role="alert"
-          className="mt-3 flex items-center justify-between rounded-[6px] border border-[#C53B36]/30 bg-[#FFFDF7] px-4 py-3 text-[12px] text-[#C53B36]"
+          className="animate-panel-enter mt-3 flex items-center justify-between gap-3 rounded-xl border border-status-danger/35 bg-status-danger/10 px-4 py-3 text-sm text-status-danger motion-reduce:animate-none"
         >
-          <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4 shrink-0 text-[#C53B36]" />
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="font-medium">{error}</span>
           </div>
           <button
             type="button"
             onClick={() => setError(null)}
-            className="text-[#989388] hover:text-[#171714] font-bold ml-2 p-1"
+            aria-label="Dismiss error"
+            className="rounded-lg p-1.5 text-stone transition-colors hover:bg-surface hover:text-ink focus-visible:outline-2 focus-visible:outline-primary"
           >
-            <X className="h-3.5 w-3.5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
       )}

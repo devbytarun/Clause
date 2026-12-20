@@ -1,23 +1,37 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { BrandMark } from "@/components/ui/brand-mark";
+import { SiteFooter } from "@/components/ui/site-footer";
 
 export const dynamic = "force-dynamic";
-
-export const metadata: Metadata = { title: "Workspace — Clause" };
+export const metadata: Metadata = { title: "Workspace - Clause" };
 
 export default function SignupPage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
-      <Link href="/" className="display-font mb-10 text-2xl tracking-tight no-underline">
-        Clause<span className="text-primary">_</span>
-      </Link>
-      <p className="mb-5 max-w-sm text-center text-sm text-[#646158]">
-        Accounts are not required. Your local workspace stores uploaded PDFs on this machine.
-      </p>
-      <Link href="/dashboard" className="rounded-[6px] bg-[#F04D35] px-6 py-3 text-sm font-bold text-[#FFFDF7] no-underline">
-        Open workspace
-      </Link>
-      <div className="sunset-stripe fixed bottom-0 left-0 h-8 w-full" aria-hidden="true" />
-    </main>
+    <div className="obsidian-stage flex min-h-screen flex-col bg-paper text-ink">
+      <main className="flex flex-1 flex-col items-center justify-center px-6 py-16">
+        <div className="glass-panel w-full max-w-md rounded-2xl p-8 text-center">
+          <div className="mb-6 flex justify-center">
+            <BrandMark size="lg" />
+          </div>
+          <h1 className="font-display text-2xl font-medium tracking-tight text-ink">
+            No account needed
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-slate-text">
+            Accounts are not required. Your local workspace manages uploaded
+            PDFs directly on this machine.
+          </p>
+          <Link
+            href="/dashboard"
+            className="btn-clause-primary mt-7 inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <span>Open workspace</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
+      </main>
+      <SiteFooter compact />
+    </div>
   );
 }
